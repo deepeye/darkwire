@@ -14,12 +14,3 @@ export const Providers = ({ children }: ProvidersProps) => {
     </QueryProvider>
   );
 };
-
-export async function enableMocking() {
-  if (typeof window === "undefined" || process.env.NODE_ENV !== "development") {
-    return;
-  }
-
-  const { worker } = await import("@/mocks/browser");
-  return worker.start({ onUnhandledRequest: "bypass" });
-}
