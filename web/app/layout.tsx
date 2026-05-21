@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/providers";
+import { Toaster } from "@/components/ui/sonner";
 import "@/app/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -40,6 +41,7 @@ const RootLayout = ({
         className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable} font-body antialiased`}
       >
         <Providers>{children}</Providers>
+        <Toaster />
       </body>
     </html>
   );
