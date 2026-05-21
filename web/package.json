@@ -74,5 +74,10 @@
   },
   "pnpm": {
     "overrides": {}
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

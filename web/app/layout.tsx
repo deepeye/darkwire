@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
-import { Providers } from "@/providers";
+import { Providers, enableMocking } from "@/providers";
+import { MswInit } from "@/app/msw-init";
 import { Toaster } from "@/components/ui/sonner";
 import "@/app/globals.css";
 
@@ -40,7 +41,9 @@ const RootLayout = ({
       <body
         className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable} font-body antialiased`}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <MswInit>{children}</MswInit>
+        </Providers>
         <Toaster />
       </body>
     </html>
