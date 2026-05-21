@@ -1,3 +1,4 @@
+export { authKeys } from "@/lib/api/auth";
 export { contentKeys } from "@/lib/api/content";
 export { creatorKeys } from "@/lib/api/creator";
 export { revenueKeys } from "@/lib/api/revenue";
