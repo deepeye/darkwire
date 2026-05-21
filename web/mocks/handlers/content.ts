@@ -1,7 +1,7 @@
 import { http, HttpResponse, delay } from "msw";
 import feedItems from "../data/feed-items.json";
 import categories from "../data/categories.json";
-import type { PaginatedResponse, ApiResponse } from "@/types/api";
+import type { PaginatedResponse } from "@/types/api";
 import type { FeedItem, ContentDetail } from "@/types/content";
 
 const PAGE_SIZE = 20;
@@ -38,7 +38,7 @@ export const contentHandlers = [
     }
 
     const detail: ContentDetail = {
-      ...item,
+      ...(item as FeedItem),
       content: `这是${item.type === "article" ? "文章" : item.type === "video" ? "视频" : "图集"}的完整内容。${item.summary}。详细内容在此展开...`,
       tags: [item.category.slug, "猎奇", "探索"],
       commentCount: Math.floor(item.viewCount * 0.02),
