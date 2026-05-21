@@ -1,0 +1,12 @@
+[
+  { "id": "cat-1", "name": "未解之谜", "slug": "unsolved-mysteries", "description": "世界各地的未解之谜与离奇事件", "iconSlug": "puzzle", "itemCount": 142 },
+  { "id": "cat-2", "name": "灵异事件", "slug": "paranormal", "description": "超自然现象与灵异经历", "iconSlug": "ghost", "itemCount": 89 },
+  { "id": "cat-3", "name": "历史悬案", "slug": "historical-cases", "description": "历史上至今未破的悬案与谜团", "iconSlug": "scroll", "itemCount": 67 },
+  { "id": "cat-4", "name": "外星文明", "slug": "alien-civilizations", "description": "UFO目击与外星生命探索", "iconSlug": "rocket", "itemCount": 103 },
+  { "id": "cat-5", "name": "深海探索", "slug": "deep-sea", "description": "深海未知生物与海底秘境", "iconSlug": "anchor", "itemCount": 45 },
+  { "id": "cat-6", "name": "古代密码", "slug": "ancient-codes", "description": "古代文明留下的密码与符号", "iconSlug": "key", "itemCount": 78 },
+  { "id": "cat-7", "name": "失落文明", "slug": "lost-civilizations", "description": "消失的古文明遗迹与传说", "iconSlug": "pyramid", "itemCount": 56 },
+  { "id": "cat-8", "name": "自然奇观", "slug": "natural-wonders", "description": "不可思议的自然现象与奇观", "iconSlug": "mountain", "itemCount": 91 },
+  { "id": "cat-9", "name": "都市传说", "slug": "urban-legends", "description": "城市中流传的诡异故事与传说", "iconSlug": "building", "itemCount": 134 },
+  { "id": "cat-10", "name": "心灵感应", "slug": "telepathy", "description": "第六感、预知与超感知觉", "iconSlug": "brain", "itemCount": 52 }
+]

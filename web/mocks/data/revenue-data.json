@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "totalEarnings": 8976.50,
+    "availableBalance": 3245.00,
+    "pendingIncome": 1230.00
+  },
+  "transactions": [
+    { "id": "tx-1", "type": "earnings", "amount": 450.00, "status": "completed", "description": "文章《百慕大三角新发现》广告收益", "createdAt": "2026-05-18T08:00:00Z" },
+    { "id": "tx-2", "type": "earnings", "amount": 320.00, "status": "completed", "description": "视频《灵异录像》播放收益", "createdAt": "2026-05-17T22:00:00Z" },
+    { "id": "tx-3", "type": "withdrawal", "amount": 1000.00, "status": "completed", "description": "提现至支付宝", "createdAt": "2026-05-15T10:00:00Z" },
+    { "id": "tx-4", "type": "earnings", "amount": 560.00, "status": "pending", "description": "图集《南极化石》展示收益", "createdAt": "2026-05-16T14:00:00Z" },
+    { "id": "tx-5", "type": "withdrawal", "amount": 500.00, "status": "pending", "description": "提现至银行卡", "createdAt": "2026-05-19T09:00:00Z" }
+  ],
+  "withdrawals": [
+    { "id": "wd-1", "amount": 1000.00, "method": "alipay", "status": "completed", "createdAt": "2026-05-15T10:00:00Z" },
+    { "id": "wd-2", "amount": 500.00, "method": "bank", "status": "pending", "createdAt": "2026-05-19T09:00:00Z" }
+  ]
+}

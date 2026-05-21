@@ -1,0 +1,7 @@
+[
+  { "id": "user-1", "name": "谜团探索者", "avatarUrl": "https://i.pravatar.cc/150?u=user1", "bio": "专注于未解之谜与历史悬案的深度调查", "followerCount": 12450, "followingCount": 89, "isFollowing": false },
+  { "id": "user-2", "name": "暗夜行者", "avatarUrl": "https://i.pravatar.cc/150?u=user2", "bio": "灵异事件调查员，10年实地探访经验", "followerCount": 8920, "followingCount": 156, "isFollowing": true },
+  { "id": "user-3", "name": "星际猎手", "avatarUrl": "https://i.pravatar.cc/150?u=user3", "bio": "UFO研究爱好者，天文观测达人", "followerCount": 5670, "followingCount": 234, "isFollowing": false },
+  { "id": "user-4", "name": "深海潜行者", "avatarUrl": "https://i.pravatar.cc/150?u=user4", "bio": "海洋生物学家，深海摄影创作者", "followerCount": 3210, "followingCount": 78, "isFollowing": false },
+  { "id": "user-5", "name": "密码破译者", "avatarUrl": "https://i.pravatar.cc/150?u=user5", "bio": "古文字与密码学研究者", "followerCount": 7650, "followingCount": 45, "isFollowing": false }
+]
