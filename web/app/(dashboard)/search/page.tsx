@@ -8,9 +8,13 @@ import { FeedCard } from "@/components/feed/feed-card";
 import { FeedCardSkeleton } from "@/components/feed/feed-card-skeleton";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
+import { Search, Sparkles } from "lucide-react";
+import { AiChat } from "@/components/search/ai-chat";
+
+type SearchMode = "discover" | "chat";
 
 const AISearchPage = () => {
+  const [mode, setMode] = useState<SearchMode>("discover");
   const [query, setQuery] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -26,6 +30,20 @@ const AISearchPage = () => {
     }
   };
 
+  if (mode === "chat") {
+    return (
+      <div className="container px-6 py-8">
+        <AiChat onBack={() => setMode("discover")} />
+        {/* Show search results below chat when available */}
+        {resultsQuery.data && resultsQuery.data.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            {resultsQuery.data.map((item) => <FeedCard key={item.id} item={item} />)}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="container px-6 py-8 space-y-8">
       <div className="space-y-2">
@@ -34,6 +52,22 @@ const AISearchPage = () => {
           输入关键词，发现猎奇世界的隐藏宝藏
         </p>
       </div>
+
+      {/* AI Search Card — entry to chat mode */}
+      <button
+        onClick={() => setMode("chat")}
+        className="w-full max-w-2xl p-5 rounded-lg bg-gradient-to-br from-card to-muted/50 border border-primary/30 hover:border-primary/60 transition-colors text-left relative overflow-hidden group"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(196,30,58,0.08),transparent)] pointer-events-none" />
+        <div className="flex items-center gap-1 font-label text-[10px] font-semibold uppercase tracking-widest text-primary mb-2">
+          <Sparkles className="h-3 w-3" />
+          AI 智能检索
+        </div>
+        <p className="font-heading text-lg">描述你想看的内容</p>
+        <p className="font-body text-[13px] text-muted-foreground mt-1">让 AI 带你在猎奇世界中精准定位</p>
+      </button>
+
+      {/* Keyword search */}
       <div className="flex gap-3 max-w-2xl">
         <Input
           value={query}
@@ -50,6 +84,8 @@ const AISearchPage = () => {
           搜索
         </Button>
       </div>
+
+      {/* Results */}
       {searchQuery && resultsQuery.isLoading && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 6 }).map((_, i) => <FeedCardSkeleton key={i} />)}
