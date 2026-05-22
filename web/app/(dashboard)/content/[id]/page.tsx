@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { InteractionButtons } from "@/components/content/interaction-buttons";
+import { SubscribeButton } from "@/components/content/subscribe-button";
 import { RecommendedSidebar } from "@/components/content/recommended-sidebar";
 import { CommentSection } from "@/components/content/comment-section";
 
@@ -73,6 +74,7 @@ const ContentDetailPage = () => {
               <span className="font-label text-xs text-muted-foreground">
                 {new Date(item.publishedAt).toLocaleDateString("zh-CN")}
               </span>
+              <SubscribeButton authorName={item.author.name} subscriberCount={12450} />
             </div>
             <div className="flex items-center gap-2">
               <Badge className="font-label text-xs uppercase tracking-wider bg-secondary/20 text-secondary border-secondary/30">
