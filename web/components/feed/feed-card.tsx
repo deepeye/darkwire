@@ -34,6 +34,13 @@ export function FeedCard({ item }: FeedCardProps) {
               </div>
             </div>
           )}
+          {item.isR18 && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-10">
+              <span className="bg-primary text-primary-foreground font-label text-xs px-2 py-1 rounded">
+                18+
+              </span>
+            </div>
+          )}
         </div>
         <div className="p-4 space-y-2">
           <Badge className="font-label text-xs uppercase tracking-wider bg-secondary/20 text-secondary border-secondary/30">

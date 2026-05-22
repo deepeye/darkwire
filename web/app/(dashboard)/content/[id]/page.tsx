@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { contentKeys } from "@/lib/api/query-keys";
@@ -12,9 +13,11 @@ import { InteractionButtons } from "@/components/content/interaction-buttons";
 import { SubscribeButton } from "@/components/content/subscribe-button";
 import { RecommendedSidebar } from "@/components/content/recommended-sidebar";
 import { CommentSection } from "@/components/content/comment-section";
+import { AgeConfirmationModal } from "@/components/content/age-confirmation-modal";
 
 const ContentDetailPage = () => {
   const params = useParams();
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const id = params.id as string;
 
   const detailQuery = useQuery({
@@ -46,6 +49,31 @@ const ContentDetailPage = () => {
   }
 
   const item = detailQuery.data;
+  const needsAgeGate = item.isR18 && !ageConfirmed;
+
+  if (needsAgeGate) {
+    return (
+      <div className="container px-6 py-8">
+        <AgeConfirmationModal
+          open={true}
+          onConfirm={() => setAgeConfirmed(true)}
+          onBack={() => window.history.back()}
+        />
+        <div className="aspect-video max-w-3xl rounded-lg overflow-hidden relative">
+          <img
+            src={item.thumbnailUrl}
+            alt="R级内容"
+            className="w-full h-full object-cover blur-[20px] brightness-50"
+          />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="bg-primary text-primary-foreground font-label text-xs px-2 py-1 rounded">
+              18+
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container px-6 py-8">
