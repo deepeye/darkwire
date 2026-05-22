@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { InteractionButtons } from "@/components/content/interaction-buttons";
 import { RecommendedSidebar } from "@/components/content/recommended-sidebar";
+import { CommentSection } from "@/components/content/comment-section";
 
 const ContentDetailPage = () => {
   const params = useParams();
@@ -90,6 +91,8 @@ const ContentDetailPage = () => {
             <p className="font-body text-sm leading-relaxed">
               {item.content}
             </p>
+            <Separator />
+            <CommentSection contentId={item.id} commentCount={item.commentCount} />
           </div>
         </div>
 
