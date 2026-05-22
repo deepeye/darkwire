@@ -8,5 +8,5 @@ export const notificationKeys = {
 };
 
 export async function fetchNotifications(tab: NotificationTab) {
-  return apiClient.get(`notifications?tab=${tab}`).json<ApiResponse<Notification[]>>();
+  return apiClient.get("notifications", { searchParams: { tab } }).json<ApiResponse<Notification[]>>();
 }

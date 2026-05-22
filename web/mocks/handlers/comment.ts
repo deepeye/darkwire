@@ -10,12 +10,12 @@ export const commentHandlers = [
     return HttpResponse.json({ data, message: "ok" });
   }),
 
-  http.post("/api/content/:contentId/comments", async ({ request }) => {
+  http.post("/api/content/:contentId/comments", async ({ params, request }) => {
     await delay(200);
     const body = (await request.json()) as { text: string };
     const newComment: Comment = {
       id: `comment-new-${Date.now()}`,
-      contentId: "feed-1",
+      contentId: params.contentId as string,
       author: { id: "user-me", name: "我", avatarUrl: "https://i.pravatar.cc/150?u=me" },
       text: body.text,
       likeCount: 0,
