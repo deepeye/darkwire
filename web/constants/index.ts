@@ -14,4 +14,6 @@ export const ROUTES = {
   CREATOR_REVENUE: "/creator/revenue",
   CREATOR_WITHDRAWAL: "/creator/withdrawal",
   USER: "/user",
+  NOTIFICATIONS: "/notifications",
+  ONBOARDING: "/onboarding",
 } as const;

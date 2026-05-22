@@ -1,0 +1,26 @@
+[
+  {
+    "id": "comment-1",
+    "contentId": "feed-1",
+    "author": { "id": "user-2", "name": "深海迷航", "avatarUrl": "https://i.pravatar.cc/150?u=navigator" },
+    "text": "这个磁场数据太震撼了，百慕大三角的秘密远比我们想象的更深！",
+    "likeCount": 328,
+    "createdAt": "2026-05-19T12:00:00Z"
+  },
+  {
+    "id": "comment-2",
+    "contentId": "feed-1",
+    "author": { "id": "user-3", "name": "暗夜行者", "avatarUrl": "https://i.pravatar.cc/150?u=nightwalker" },
+    "text": "卫星数据终于公开了，之前军方一直压着不放",
+    "likeCount": 156,
+    "createdAt": "2026-05-18T08:30:00Z"
+  },
+  {
+    "id": "comment-3",
+    "contentId": "feed-1",
+    "author": { "id": "user-5", "name": "量子观察者", "avatarUrl": "https://i.pravatar.cc/150?u=quantum" },
+    "text": "如果异常磁场是自然现象，那为什么只在那个区域出现？",
+    "likeCount": 89,
+    "createdAt": "2026-05-17T15:45:00Z"
+  }
+]

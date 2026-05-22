@@ -1,0 +1,50 @@
+[
+  {
+    "id": "notif-1",
+    "type": "new_content",
+    "content": "谜团探索者 发布了新内容《百慕大三角新发现》",
+    "isRead": false,
+    "createdAt": "2026-05-22T08:30:00Z",
+    "actorName": "谜团探索者",
+    "actorAvatarUrl": "https://i.pravatar.cc/150?u=explorer"
+  },
+  {
+    "id": "notif-2",
+    "type": "approval",
+    "content": "你的内容《深海生物探秘》已通过审核",
+    "isRead": false,
+    "createdAt": "2026-05-22T06:15:00Z"
+  },
+  {
+    "id": "notif-3",
+    "type": "revenue",
+    "content": "你的内容收益 ¥450.00 已结算",
+    "isRead": true,
+    "createdAt": "2026-05-21T14:00:00Z"
+  },
+  {
+    "id": "notif-4",
+    "type": "subscription",
+    "content": "深海迷航 关注了你",
+    "isRead": true,
+    "createdAt": "2026-05-21T10:30:00Z",
+    "actorName": "深海迷航",
+    "actorAvatarUrl": "https://i.pravatar.cc/150?u=navigator"
+  },
+  {
+    "id": "notif-5",
+    "type": "comment",
+    "content": "深海迷航 评论了你的内容《UFO目击汇总》",
+    "isRead": true,
+    "createdAt": "2026-05-20T18:45:00Z",
+    "actorName": "深海迷航",
+    "actorAvatarUrl": "https://i.pravatar.cc/150?u=navigator"
+  },
+  {
+    "id": "notif-6",
+    "type": "system",
+    "content": "平台更新：新增AI智能搜索功能",
+    "isRead": true,
+    "createdAt": "2026-05-19T09:00:00Z"
+  }
+]

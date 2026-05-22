@@ -40,3 +40,12 @@ export interface SearchResult {
   item: FeedItem;
   relevance: number;
 }
+
+export interface Comment {
+  id: string;
+  contentId: string;
+  author: FeedItemAuthor;
+  text: string;
+  likeCount: number;
+  createdAt: string;
+}

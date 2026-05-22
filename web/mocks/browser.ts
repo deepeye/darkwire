@@ -4,6 +4,8 @@ import { contentHandlers } from "./handlers/content";
 import { creatorHandlers } from "./handlers/creator";
 import { revenueHandlers } from "./handlers/revenue";
 import { userHandlers } from "./handlers/user";
+import { notificationHandlers } from "./handlers/notification";
+import { commentHandlers } from "./handlers/comment";
 
 export const worker = setupWorker(
   ...authHandlers,
@@ -11,6 +13,8 @@ export const worker = setupWorker(
   ...creatorHandlers,
   ...revenueHandlers,
   ...userHandlers,
+  ...notificationHandlers,
+  ...commentHandlers,
 );
 
 export async function enableMocking() {
