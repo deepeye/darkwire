@@ -48,7 +48,7 @@ export function AuthForm() {
     onSuccess: (res) => {
       setUser(res.data.user, res.data.token);
       toast.success("注册成功");
-      router.push(ROUTES.HOME);
+      router.push(ROUTES.ONBOARDING);
     },
     onError: () => {
       toast.error("注册失败，请稍后重试");
