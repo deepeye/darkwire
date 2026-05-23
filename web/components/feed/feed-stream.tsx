@@ -6,6 +6,7 @@ import { fetchFeed } from "@/lib/api/content";
 import { FeedCard } from "@/components/feed/feed-card";
 import { FeaturedCard } from "@/components/feed/featured-card";
 import { FeedCardSkeleton } from "@/components/feed/feed-card-skeleton";
+import { RevealOnScroll } from "@/components/effects/reveal-on-scroll";
 import { Button } from "@/components/ui/button";
 import type { FeedItem } from "@/types/content";
 
@@ -43,14 +44,21 @@ export function FeedStream() {
     <section className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto">
         {allItems.map((item: FeedItem, index: number) => {
+          const cardDelay = index * 0.06;
           if (isFeaturedPosition(index)) {
             return (
-              <div key={item.id} className="md:col-span-2 lg:col-span-2">
-                <FeaturedCard item={item} />
-              </div>
+              <RevealOnScroll key={item.id} delay={cardDelay} variant="slide">
+                <div className="md:col-span-2 lg:col-span-2">
+                  <FeaturedCard item={item} />
+                </div>
+              </RevealOnScroll>
             );
           }
-          return <FeedCard key={item.id} item={item} />;
+          return (
+            <RevealOnScroll key={item.id} delay={cardDelay} variant="slide">
+              <FeedCard item={item} />
+            </RevealOnScroll>
+          );
         })}
       </div>
       {feedQuery.hasNextPage && (
