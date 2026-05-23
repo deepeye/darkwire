@@ -18,7 +18,7 @@ export function TopNav() {
   const { user, isAuthenticated, clearUser } = useAuthStore();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-[12px]">
+    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-[24px] dark:bg-[rgba(13,13,43,0.6)]">
       <div className="container flex h-14 items-center justify-between px-6">
         <div className="flex items-center gap-8">
           <Link href={ROUTES.HOME} className="font-heading text-xl font-bold tracking-tight">
