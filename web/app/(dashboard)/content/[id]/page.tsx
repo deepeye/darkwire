@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { contentKeys } from "@/lib/api/query-keys";
@@ -66,7 +67,7 @@ const ContentDetailPage = () => {
             className="w-full h-full object-cover blur-[20px] brightness-50"
           />
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="bg-primary text-primary-foreground font-label text-xs px-2 py-1 rounded">
+            <span className="bg-destructive text-destructive-foreground font-label text-xs px-2 py-1 rounded">
               18+
             </span>
           </div>
@@ -81,11 +82,18 @@ const ContentDetailPage = () => {
         <div className="flex-1 max-w-3xl space-y-6">
           {/* Player / Image area */}
           <div className="aspect-video rounded-lg bg-muted/50 flex items-center justify-center overflow-hidden">
-            <img
-              src={item.thumbnailUrl}
-              alt={item.title}
-              className="h-full w-full object-cover"
-            />
+            <motion.div
+              initial={{ filter: "blur(20px)", opacity: 0.5 }}
+              animate={{ filter: "blur(0px)", opacity: 1 }}
+              transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+              className="h-full w-full"
+            >
+              <img
+                src={item.thumbnailUrl}
+                alt={item.title}
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
           </div>
 
           {/* Metadata */}
