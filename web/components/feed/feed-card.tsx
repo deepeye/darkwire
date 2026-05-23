@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ROUTES } from "@/constants";
@@ -12,16 +11,20 @@ interface FeedCardProps {
 export function FeedCard({ item }: FeedCardProps) {
   return (
     <Link href={`${ROUTES.CONTENT}/${item.id}`}>
-      <Card className="group overflow-hidden rounded-lg border border-transparent transition-all duration-300 hover:border-primary bg-card">
+      <div
+        className="group overflow-hidden rounded-lg bg-[rgba(255,255,255,0.03)] backdrop-blur-[20px] border border-[rgba(0,206,209,0.08)] transition-all hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_60px_rgba(0,206,209,0.15),0_0_30px_rgba(139,0,0,0.08)]"
+        style={{ transitionDuration: "400ms", transitionTimingFunction: "cubic-bezier(0.2,0.8,0.2,1)" }}
+      >
+        {/* Thumbnail with cinematic gradient overlay */}
         <div className="relative aspect-video overflow-hidden">
           <img
             src={item.thumbnailUrl}
             alt={item.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           {item.isR18 && (
-            <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground font-label text-xs">
+            <Badge className="absolute top-2 right-2 bg-destructive text-destructive-foreground font-label text-xs">
               R18
             </Badge>
           )}
@@ -34,14 +37,9 @@ export function FeedCard({ item }: FeedCardProps) {
               </div>
             </div>
           )}
-          {item.isR18 && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-10">
-              <span className="bg-primary text-primary-foreground font-label text-xs px-2 py-1 rounded">
-                18+
-              </span>
-            </div>
-          )}
         </div>
+
+        {/* Card body */}
         <div className="p-4 space-y-2">
           <Badge className="font-label text-xs uppercase tracking-wider bg-secondary/20 text-secondary border-secondary/30">
             {item.category.name}
@@ -65,7 +63,7 @@ export function FeedCard({ item }: FeedCardProps) {
             </div>
           </div>
         </div>
-      </Card>
+      </div>
     </Link>
   );
 }
