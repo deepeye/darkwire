@@ -12,7 +12,7 @@ interface FeedCardProps {
 export function FeedCard({ item }: FeedCardProps) {
   return (
     <Link href={`${ROUTES.CONTENT}/${item.id}`}>
-      <Card className="group overflow-hidden rounded-lg border border-transparent transition-all duration-300 hover:border-primary hover:shadow-[inset_0_0_12px_rgba(196,30,58,0.15)] bg-card">
+      <Card className="group overflow-hidden rounded-lg border border-transparent transition-all duration-300 hover:border-primary bg-card">
         <div className="relative aspect-video overflow-hidden">
           <img
             src={item.thumbnailUrl}

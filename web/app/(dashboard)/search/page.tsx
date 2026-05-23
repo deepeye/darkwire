@@ -58,7 +58,7 @@ const AISearchPage = () => {
         onClick={() => setMode("chat")}
         className="w-full max-w-2xl p-5 rounded-lg bg-gradient-to-br from-card to-muted/50 border border-primary/30 hover:border-primary/60 transition-colors text-left relative overflow-hidden group"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(196,30,58,0.08),transparent)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(0,206,209,0.08),transparent)] pointer-events-none" />
         <div className="flex items-center gap-1 font-label text-[10px] font-semibold uppercase tracking-widest text-primary mb-2">
           <Sparkles className="h-3 w-3" />
           AI 智能检索

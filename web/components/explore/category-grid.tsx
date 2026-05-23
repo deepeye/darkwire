@@ -25,7 +25,7 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
       {categories.map((cat) => (
         <Link key={cat.id} href={`/?category=${cat.id}`}>
-          <Card className="group p-6 bg-card hover:border-primary transition-all duration-300 hover:shadow-[inset_0_0_12px_rgba(196,30,58,0.15)] cursor-pointer">
+          <Card className="group p-6 bg-card hover:border-primary transition-all duration-300 cursor-pointer">
             <div className="text-2xl mb-3">
               {categoryIcons[cat.iconSlug] ?? "🔍"}
             </div>

@@ -53,54 +53,54 @@
   --card-foreground: #1A1A1A;
   --popover: #FFFFFF;
   --popover-foreground: #1A1A1A;
-  --primary: #C41E3A;
-  --primary-foreground: #FFFFFF;
+  --primary: #00ced1;
+  --primary-foreground: #0d0d2b;
   --secondary: #D4A017;
   --secondary-foreground: #1A1A1A;
   --muted: #E8E8E8;
   --muted-foreground: #9E9E9E;
   --accent: #F0EDE8;
   --accent-foreground: #1A1A1A;
-  --destructive: #C41E3A;
+  --destructive: #8b0000;
   --destructive-foreground: #FFFFFF;
-  --border: #D4D0CC;
-  --input: #D4D0CC;
-  --ring: #C41E3A;
+  --border: rgba(0,206,209,0.15);
+  --input: rgba(0,206,209,0.20);
+  --ring: #00ced1;
   --sidebar: #EDEDED;
   --sidebar-foreground: #1A1A1A;
   --sidebar-accent: #F0EDE8;
   --sidebar-accent-foreground: #1A1A1A;
-  --sidebar-border: #D4D0CC;
-  --sidebar-ring: #C41E3A;
+  --sidebar-border: rgba(0,206,209,0.15);
+  --sidebar-ring: #00ced1;
 }
 
-/* Dark mode: Cinematic Noir */
+/* Dark mode: Yugen */
 .dark {
-  --background: #131313;
+  --background: #0d0d2b;
   --foreground: #E5E2E1;
-  --card: #1A1A1A;
+  --card: #1a1a2e;
   --card-foreground: #E5E2E1;
-  --popover: #242424;
+  --popover: #1e1e35;
   --popover-foreground: #E5E2E1;
-  --primary: #C41E3A;
-  --primary-foreground: #FFFFFF;
+  --primary: #00ced1;
+  --primary-foreground: #0d0d2b;
   --secondary: #D4A017;
   --secondary-foreground: #1A1A1A;
-  --muted: #353534;
+  --muted: #2a2a40;
   --muted-foreground: #9E9E9E;
-  --accent: #242424;
+  --accent: #1e1e35;
   --accent-foreground: #E5E2E1;
-  --destructive: #C41E3A;
+  --destructive: #8b0000;
   --destructive-foreground: #FFFFFF;
-  --border: #5B4040;
-  --input: #5B4040;
-  --ring: #C41E3A;
-  --sidebar: #131313;
+  --border: rgba(0,206,209,0.08);
+  --input: rgba(0,206,209,0.12);
+  --ring: #00ced1;
+  --sidebar: #0d0d2b;
   --sidebar-foreground: #E5E2E1;
-  --sidebar-accent: #242424;
+  --sidebar-accent: #1e1e35;
   --sidebar-accent-foreground: #E5E2E1;
-  --sidebar-border: #5B4040;
-  --sidebar-ring: #C41E3A;
+  --sidebar-border: rgba(0,206,209,0.08);
+  --sidebar-ring: #00ced1;
 }
 
 @keyframes accordion-down {
@@ -119,5 +119,25 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+  }
+  a, button, [role="button"] {
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  a:active, button:active, [role="button"]:active {
+    transform: scale(0.95);
+    transition-duration: 200ms;
+  }
+  a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,206,209,0.4);
+  }
+}
+
+@media (prefers-contrast: high) {
+  .dark {
+    --card: #1a1a2e;
+    --border: #3a3a55;
+    --input: #3a3a55;
   }
 }

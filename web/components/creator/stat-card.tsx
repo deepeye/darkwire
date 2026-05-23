@@ -8,7 +8,7 @@ interface StatCardProps {
 
 export function StatCard({ label, value, trend }: StatCardProps) {
   return (
-    <Card className="p-6 bg-card hover:border-primary transition-all duration-300 hover:shadow-[inset_0_0_12px_rgba(196,30,58,0.15)]">
+    <Card className="p-6 bg-card hover:border-primary transition-all duration-300">
       <p className="font-label text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
       <p className="font-heading text-2xl font-bold mt-2">{value}</p>
       {trend !== undefined && trend !== 0 && (
