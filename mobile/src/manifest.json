@@ -1,0 +1,109 @@
+{
+  "name": "MobileApp",
+  "appid": "",
+  "description": "社交/内容类跨平台应用",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "transformPx": false,
+  "locale": "zh-Hans",
+  "h5": {
+    "devServer": {
+      "port": 5173,
+      "proxy": {
+        "/api": {
+          "target": "http://localhost:3000",
+          "changeOrigin": true
+        }
+      }
+    },
+    "sdkConfigs": {},
+    "router": {
+      "mode": "hash",
+      "base": "./"
+    },
+    "title": "MobileApp",
+    "template": "",
+    "flexible": true,
+    "splashscreen": {
+      "alwaysShowBeforeRender": true
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "enhance": true,
+      "postcss": true,
+      "minified": true,
+      "newFeature": true,
+      "bigPackageSizeSupport": true
+    },
+    "usingComponents": true,
+    "optimization": {
+      "subPackages": true
+    },
+    "permission": {
+      "scope.userLocation": {
+        "desc": "你的位置信息将用于小程序位置接口的效果展示"
+      }
+    },
+    "requiredPrivateInfos": [
+      "getLocation",
+      "chooseLocation"
+    ]
+  },
+  "app-plus": {
+    "distribute": {
+      "android": {
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_BACKGROUND_LOCATION\"/>",
+          "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+          "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>",
+          "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>",
+          "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+          "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>"
+        ],
+        "abiFilters": ["armeabi-v7a", "arm64-v8a"]
+      },
+      "ios": {
+        "privacyDescription": {
+          "NSLocationWhenInUseUsageDescription": "用于获取您的位置信息以提供附近服务",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "用于持续获取您的位置信息以提供位置相关服务",
+          "NSCameraUsageDescription": "用于拍照上传头像和发布内容",
+          "NSPhotoLibraryUsageDescription": "用于从相册选择图片上传",
+          "NSPhotoLibraryAddUsageDescription": "用于保存图片到相册",
+          "NSMicrophoneUsageDescription": "用于录制语音消息"
+        },
+        "dSYMs": false
+      },
+      "splashscreen": {
+        "alwaysShowBeforeRender": true,
+        "autoclose": true,
+        "waiting": true
+      }
+    },
+    "modules": {
+      "Maps": {},
+      "Camera": {},
+      "Barcode": {},
+      "Payment": {},
+      "Share": {},
+      "Push": {},
+      "OAuth": {}
+    },
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "autoclose": true
+    },
+    "usingComponents": true,
+    "hotUpdate": {
+      "enable": true
+    }
+  }
+}

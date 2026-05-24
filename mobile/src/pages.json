@@ -1,0 +1,114 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/user/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages-user",
+      "pages": [
+        {
+          "path": "profile/index",
+          "style": { "navigationBarTitleText": "个人资料", "navigationStyle": "custom" }
+        },
+        {
+          "path": "settings/index",
+          "style": { "navigationBarTitleText": "设置", "navigationStyle": "custom" }
+        },
+        {
+          "path": "about/index",
+          "style": { "navigationBarTitleText": "关于", "navigationStyle": "custom" }
+        }
+      ]
+    },
+    {
+      "root": "pages-content",
+      "pages": [
+        {
+          "path": "detail/index",
+          "style": { "navigationBarTitleText": "详情", "navigationStyle": "custom" }
+        },
+        {
+          "path": "publish/index",
+          "style": { "navigationBarTitleText": "发布", "navigationStyle": "custom" }
+        },
+        {
+          "path": "search/index",
+          "style": {
+            "navigationBarTitleText": "搜索",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "tabBar": {
+    "color": "#909399",
+    "selectedColor": "#2979ff",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/user.png",
+        "selectedIconPath": "static/tabbar/user-active.png"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f3f4f6",
+    "app-plus": {
+      "titleNView": false,
+      "statusbar": {
+        "immersed": true
+      }
+    },
+    "mp-weixin": {
+      "navigationStyle": "custom",
+      "usingComponents": {}
+    }
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u-(.*)": "uview-plus/components/u-$1/u-$1.vue"
+    }
+  },
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["pages-content"]
+    }
+  }
+}

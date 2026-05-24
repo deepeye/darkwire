@@ -1,0 +1,104 @@
+@use 'variables' as *;
+
+/* Reset */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  background-color: $color-bg-page;
+  line-height: $line-height-normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* Utility classes */
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-column {
+  @include flex-column;
+}
+
+.ellipsis {
+  @include ellipsis;
+}
+
+.ellipsis-2 {
+  @include ellipsis(2);
+}
+
+.ellipsis-3 {
+  @include ellipsis(3);
+}
+
+.text-primary {
+  color: $color-text-primary;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.text-placeholder {
+  color: $color-text-placeholder;
+}
+
+.text-success {
+  color: $color-success;
+}
+
+.text-warning {
+  color: $color-warning;
+}
+
+.text-error {
+  color: $color-error;
+}
+
+.safe-bottom {
+  @include safe-area-bottom;
+}
+
+/* Page container */
+.page-container {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+}
+
+/* Card */
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  margin: $spacing-md $spacing-lg;
+  box-shadow: $shadow-sm;
+}
+
+/* Section title */
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  padding: $spacing-lg $spacing-lg $spacing-sm;
+}
+
+/* Empty state */
+.empty-state {
+  @include flex-center;
+  @include flex-column;
+  padding: 120rpx 0;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
+}

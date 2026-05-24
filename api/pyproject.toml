@@ -1,0 +1,104 @@
+[project]
+name = "backend-service"
+version = "0.1.0"
+description = "FastAPI backend service with layered architecture"
+requires-python = ">=3.12"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0,<1.0",
+    "uvicorn[standard]>=0.30.0,<1.0",
+    "pydantic[email]>=2.10.0,<3.0",
+    "pydantic-settings>=2.7.0,<3.0",
+    "python-multipart>=0.0.18",
+
+    # Databases - SQL
+    "sqlalchemy[asyncio]>=2.0.36,<3.0",
+    "asyncpg>=0.30.0",
+    "aiomysql>=0.2.0",
+    "alembic>=1.14.0,<2.0",
+
+    # Databases - NoSQL / Search / Vector
+    "redis[hiredis]>=5.2.0,<7.0",
+    "motor>=3.6.0,<4.0",
+    "pymilvus>=2.5.0,<3.0",
+    "elasticsearch[async]>=8.15.0,<10.0",
+
+    # Auth & Security
+    "python-jose[cryptography]>=3.3.0,<4.0",
+    "passlib[bcrypt]>=1.7.4,<2.0",
+
+    # RBAC
+    "casbin>=1.38.0,<2.0",
+    "casbin-async-sqlalchemy-adapter>=1.4.0,<2.0",
+
+    # Rate limiting
+    "slowapi>=0.1.9,<1.0",
+
+    # Observability
+    "structlog>=24.4.0,<26.0",
+
+    # Background tasks
+    "celery[redis]>=5.4.0,<6.0",
+
+    # File storage
+    "boto3>=1.35.0,<2.0",
+
+    # i18n
+    "babel>=2.16.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0",
+    "pytest-asyncio>=0.24.0,<1.0",
+    "httpx>=0.27.0,<1.0",
+    "pytest-cov>=6.0.0,<7.0",
+    "ruff>=0.8.0,<1.0",
+    "mypy>=1.13.0,<2.0",
+    "types-python-jose>=3.3.4",
+    "types-passlib>=1.7.7",
+    "types-boto3>=1.0.0",
+]
+
+[project.scripts]
+serve = "uvicorn:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["N818"]  # Exception naming: business exceptions don't use "Error" suffix
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "integration: marks integration tests (deselect with '-m \"not integration\"')",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80

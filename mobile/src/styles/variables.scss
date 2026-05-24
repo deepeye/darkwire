@@ -1,0 +1,94 @@
+// ========================
+// Color Tokens
+// ========================
+$color-primary: #2979ff;
+$color-primary-light: #5ba0ff;
+$color-primary-dark: #1a5cd8;
+$color-primary-disabled: #a0c4ff;
+
+$color-success: #19be6b;
+$color-warning: #ff9900;
+$color-error: #fa3534;
+$color-info: #909399;
+
+// Neutral
+$color-text-primary: #303133;
+$color-text-regular: #606266;
+$color-text-secondary: #909399;
+$color-text-placeholder: #c0c4cc;
+
+$color-bg-page: #f3f4f6;
+$color-bg-card: #ffffff;
+$color-bg-overlay: rgba(0, 0, 0, 0.5);
+
+$color-border: #e4e7ed;
+$color-border-light: #ebeef5;
+$color-divider: #dcdfe6;
+
+// ========================
+// Spacing Tokens
+// ========================
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+$spacing-xxl: 64rpx;
+
+// ========================
+// Font Tokens
+// ========================
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-md: 28rpx;
+$font-size-lg: 32rpx;
+$font-size-xl: 36rpx;
+$font-size-xxl: 44rpx;
+$font-size-display: 56rpx;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// ========================
+// Border Radius Tokens
+// ========================
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$radius-xl: 32rpx;
+$radius-round: 999rpx;
+$radius-circle: 50%;
+
+// ========================
+// Shadow Tokens
+// ========================
+$shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+
+// ========================
+// Z-Index Tokens
+// ========================
+$z-index-normal: 1;
+$z-index-sticky: 10;
+$z-index-fixed: 100;
+$z-index-modal: 1000;
+$z-index-popup: 2000;
+$z-index-toast: 3000;
+
+// ========================
+// Animation Tokens
+// ========================
+$duration-fast: 150ms;
+$duration-normal: 300ms;
+$duration-slow: 500ms;
+
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in: cubic-bezier(0.4, 0, 1, 1);

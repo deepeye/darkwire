@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>觅奇 · 猎奇内容聚合平台 — MVP 原型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   觅奇平台 — DESIGN TOKENS
+   Cinematic Noir · Forbidden Archive Aesthetic
+   ═══════════════════════════════════════════════ */
+:root {
+  /* ── Void Palette ── */
+  --void-0: #060606;
+  --void-1: #0D0D0D;
+  --void-2: #141414;
+  --void-3: #1A1A1A;
+  --void-4: #222222;
+  --void-5: #2D2D2D;
+  --void-6: #3A3A3A;
+
+  /* ── Blood Accent ── */
+  --blood: #C41E3A;
+  --blood-glow: rgba(196, 30, 58, 0.25);
+  --blood-dim: #8B1A2B;
+  --blood-bright: #E8294A;
+
+  /* ── Alchemy Gold ── */
+  --gold: #D4A017;
+  --gold-dim: #A67C12;
+  --gold-glow: rgba(212, 160, 23, 0.2);
+
+  /* ── Type Colors ── */
+  --type-video: #C41E3A;
+  --type-novel: #D4A017;
+  --type-gallery: #00BFA5;
+
+  /* ── Status ── */
+  --status-pending: #F59E0B;
+  --status-live: #10B981;
+  --status-fail: #EF4444;
+  --status-appeal: #F97316;
+
+  /* ── Text ── */
+  --text-primary: #F0ECE8;
+  --text-secondary: #9A9590;
+  --text-muted: #5C5854;
+  --text-inverse: #0D0D0D;
+
+  /* ── Surfaces ── */
+  --surface-card: #1A1A1A;
+  --surface-elevated: #222222;
+  --surface-overlay: rgba(6, 6, 6, 0.85);
+  --surface-glass: rgba(26, 26, 26, 0.7);
+
+  /* ── Borders ── */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(196, 30, 58, 0.4);
+
+  /* ── Typography ── */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ── Spacing ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--void-0);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── Grain Overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+img { display: block; max-width: 100%; }
+input, textarea { font: inherit; color: inherit; background: none; border: none; outline: none; }
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION FRAME
+   ═══════════════════════════════════════════════ */
+.proto-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: var(--void-1);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  height: 56px;
+  gap: var(--space-2);
+  backdrop-filter: blur(20px);
+}
+
+.proto-nav__brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--blood);
+  margin-right: var(--space-4);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.proto-nav__divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-default);
+  margin: 0 var(--space-2);
+}
+
+.proto-nav__tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.proto-nav__tabs::-webkit-scrollbar { display: none; }
+
+.proto-tab {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+}
+
+.proto-tab:hover { color: var(--text-primary); background: var(--void-3); }
+.proto-tab.active { color: var(--text-primary); background: var(--void-4); }
+
+.proto-nav__device {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.device-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all var(--duration-fast);
+  font-size: 14px;
+}
+
+.device-btn:hover { color: var(--text-primary); background: var(--void-3); }
+.device-btn.active { color: var(--gold); background: var(--void-4); }
+
+/* ═══════════════════════════════════════════════
+   VIEWPORT
+   ═══════════════════════════════════════════════ */
+.viewport-container {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: auto;
+  background: var(--void-0);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(196, 30, 58, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(212, 160, 23, 0.02) 0%, transparent 50%);
+}
+
+.viewport {
+  transition: width var(--duration-slow) var(--ease-out);
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--void-5) transparent;
+}
+
+.viewport::-webkit-scrollbar { width: 6px; }
+.viewport::-webkit-scrollbar-track { background: transparent; }
+.viewport::-webkit-scrollbar-thumb { background: var(--void-5); border-radius: 3px; }
+
+.viewport.mobile { width: 390px; border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); }
+.viewport.desktop { width: 100%; max-width: 1440px; }
+
+/* ═══════════════════════════════════════════════
+   PAGE SYSTEM
+   ═══════════════════════════════════════════════ */
+.page { display: none; min-height: 100%; }
+.page.active { display: block; animation: pageFadeIn 0.4s var(--ease-out); }
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════
+   COMPONENTS — SHARED
+   ═══════════════════════════════════════════════ */
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.badge--video { background: var(--type-video); color: #fff; }
+.badge--novel { background: var(--type-novel); color: var(--void-0); }
+.badge--gallery { background: var(--type-gallery); color: var(--void-0); }
+.badge--18plus { background: var(--blood); color: #fff; font-size: 11px; padding: 3px 8px; }
+.badge--pending { background: var(--status-pending); color: var(--void-0); }
+.badge--live { background: var(--status-live); color: #fff; }
+.badge--fail { background: var(--status-fail); color: #fff; }
+.badge--appeal { background: var(--status-appeal); color: #fff; }
+
+/* ── Duration Tag ── */
+.duration-tag {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Button ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 13px;
+  transition: all var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--blood);
+  color: #fff;
+}
+.btn--primary:hover { background: var(--blood-bright); box-shadow: 0 0 20px var(--blood-glow); }
+
+.btn--ghost {
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+.btn--ghost:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+
+.btn--gold {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.btn--gold:hover { background: var(--gold-glow); }
+
+.btn--sm { padding: var(--space-1) var(--space-3); font-size: 12px; }
+.btn--lg { padding: var(--space-3) var(--space-6); font-size: 15px; }
+.btn--full { width: 100%; }
+
+/* ── Chip/Tag ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all var(--duration-fast);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  background: var(--void-3);
+}
+.chip:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.chip.active {
+  background: var(--blood);
+  border-color: var(--blood);
+  color: #fff;
+}
+.chip--gold.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--void-0);
+}
+
+/* ── Avatar ── */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--void-4);
+  flex-shrink: 0;
+}
+
+/* ── Thumbnail ── */
+.thumb {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--void-3);
+  aspect-ratio: 16/9;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+.thumb:hover img { transform: scale(1.03); }
+
+.thumb--4x3 { aspect-ratio: 4/3; }
+.thumb--blurred img { filter: blur(20px) brightness(0.5); }
+
+.thumb__18plus {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-out);
+  border: 1px solid transparent;
+}
+.card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 30px rgba(196, 30, 58, 0.06);
+}
+
+.card__body { padding: var(--space-3) var(--space-3) var(--space-4); }
+
+.card__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.card__meta .avatar { width: 22px; height: 22px; }
+.card__meta-name { color: var(--text-secondary); }
+
+/* ── Section Header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+}
+.section-header__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text-primary);
+}
+.section-header__link {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Bottom Nav (Mobile) ── */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--void-1);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 56px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  backdrop-filter: blur(20px);
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-size: 10px;
+  transition: color var(--duration-fast);
+  position: relative;
+}
+.bottom-nav__item:hover { color: var(--text-secondary); }
+.bottom-nav__item.active { color: var(--blood); }
+.bottom-nav__item svg { width: 22px; height: 22px; }
+
+.bottom-nav__create {
+  width: 44px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--blood);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 300;
+  box-shadow: 0 2px 12px var(--blood-glow);
+  transition: all var(--duration-fast);
+}
+.bottom-nav__create:hover { transform: scale(1.05); background: var(--blood-bright); }
+
+/* ── Input ── */
+.input-field {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--void-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color var(--duration-fast);
+}
+.input-field:focus { border-color: var(--blood); }
+.input-field::placeholder { color: var(--text-muted); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-5);
+  font-size: 13px;
+  color: var(--text-primary);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--duration-normal) var(--ease-out);
+  backdrop-filter: blur(10px);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+/* ═══════════════════════════════════════════════
+   PAGE 1: HOME FEED
+   ═══════════════════════════════════════════════ */
+.home-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--void-1);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+}
+
+.home-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+
+.home-header__logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--blood);
+  letter-spacing: -0.02em;
+}
+
+.home-header__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+.home-header__actions button {
+  color: var(--text-secondary);
+  transition: color var(--duration-fast);
+}
+.home-header__actions button:hover { color: var(--text-primary); }
+
+.home-tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0 var(--space-4) var(--space-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.home-tabs::-webkit-scrollbar { display: none; }
+
+.feed-list { padding: var(--space-2) 0; }
+
+.feed-card {
+  margin: 0 var(--space-4) var(--space-4);
+}
+
+.feed-card__thumb .badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 3;
+}
+
+/* Desktop Feed Grid */
+.desktop .feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.desktop .sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-4);
+}
+
+.desktop .layout-with-sidebar {
+  display: flex;
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 2: SEARCH & DISCOVER
+   ═══════════════════════════════════════════════ */
+.search-header {
+  padding: var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--void-1);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--void-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+  transition: border-color var(--duration-fast);
+}
+.search-box:focus-within { border-color: var(--blood); }
+.search-box input { flex: 1; font-size: 14px; color: var(--text-primary); }
+.search-box input::placeholder { color: var(--text-muted); }
+.search-box svg { color: var(--text-muted); flex-shrink: 0; }
+
+.ai-search-card {
+  margin: var(--space-4);
+  padding: var(--space-5);
+  background: linear-gradient(135deg, var(--void-3), var(--void-4));
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+.ai-search-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, var(--blood-glow), transparent 60%);
+  pointer-events: none;
+}
+.ai-search-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blood);
+  margin-bottom: var(--space-2);
+}
+.ai-search-card__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+.ai-search-card__hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.hot-tags { padding: var(--space-4); }
+.hot-tags__title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+}
+.hot-tags__cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.trending-list { padding: 0 var(--space-4) var(--space-4); }
+.trending-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.trending-item:last-child { border-bottom: none; }
+.trending-rank {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.trending-rank.top { color: var(--blood); }
+.trending-rank.mid { color: var(--gold); }
+
+/* AI Chat */
+.ai-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: calc(100vh - 56px - 56px);
+}
+
+.ai-chat__messages {
+  flex: 1;
+  padding: var(--space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ai-msg {
+  max-width: 85%;
+  animation: msgSlideIn 0.3s var(--ease-out);
+}
+@keyframes msgSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-msg--user {
+  align-self: flex-end;
+  background: var(--blood-dim);
+  color: #fff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-lg);
+  font-size: 14px;
+}
+
+.ai-msg--bot {
+  align-self: flex-start;
+  background: var(--void-3);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.ai-msg--bot .typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--blood);
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+  vertical-align: text-bottom;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.ai-chat__input {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--void-1);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 3: VIDEO DETAIL
+   ═══════════════════════════════════════════════ */
+.detail-player {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-player__play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(196, 30, 58, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  transition: transform var(--duration-fast);
+}
+.detail-player__play:hover { transform: scale(1.1); }
+
+.detail-player__pip {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  width: 180px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  z-index: 200;
+  display: none;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.detail-info {
+  padding: var(--space-4);
+}
+
+.detail-info__title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.detail-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  transition: color var(--duration-fast);
+}
+.detail-action:hover { color: var(--text-primary); }
+.detail-action.liked { color: var(--blood); }
+.detail-action svg { width: 22px; height: 22px; }
+
+.detail-creator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.detail-creator__info { flex: 1; }
+.detail-creator__name { font-size: 14px; font-weight: 600; }
+.detail-creator__fans { font-size: 12px; color: var(--text-muted); }
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.detail-comments {
+  padding: var(--space-4);
+}
+.detail-comments__header {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+
+.comment-item {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.comment-item__avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--void-4); flex-shrink: 0; }
+.comment-item__name { font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
+.comment-item__text { font-size: 13px; line-height: 1.5; }
+.comment-item__actions { display: flex; gap: var(--space-4); margin-top: var(--space-1); font-size: 11px; color: var(--text-muted); }
+
+/* Related */
+.detail-related { padding: var(--space-4); border-top: 6px solid var(--void-2); }
+.detail-related__title { font-size: 14px; font-weight: 600; margin-bottom: var(--space-3); }
+
+.related-card {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.related-card__thumb {
+  width: 160px;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-sm);
+  background: var(--void-3);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+.related-card__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.related-card__info { flex: 1; }
+.related-card__title { font-size: 13px; font-weight: 500; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4px; }
+.related-card__meta { font-size: 11px; color: var(--text-muted); }
+
+/* 18+ Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.age-modal {
+  background: var(--void-2);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+  animation: modalSlide 0.4s var(--ease-spring);
+}
+@keyframes modalSlide { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+.age-modal__icon { font-size: 48px; margin-bottom: var(--space-4); }
+.age-modal__title { font-family: var(--font-display); font-size: 24px; color: var(--blood); margin-bottom: var(--space-2); }
+.age-modal__text { font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-6); line-height: 1.6; }
+.age-modal__actions { display: flex; gap: var(--space-3); }
+
+/* ═══════════════════════════════════════════════
+   PAGE 4: LOGIN / REGISTER
+   ═══════════════════════════════════════════════ */
+.auth-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--void-0);
+}
+
+.auth-header {
+  text-align: center;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  position: relative;
+}
+.auth-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--blood-glow), transparent 70%);
+  pointer-events: none;
+}
+.auth-header__logo {
+  font-family: var(--font-display);
+  font-size: 42px;
+  color: var(--blood);
+  position: relative;
+}
+.auth-header__tagline {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.auth-form {
+  padding: 0 var(--space-6);
+  flex: 1;
+}
+
+.auth-field {
+  margin-bottom: var(--space-4);
+}
+.auth-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.auth-field .input-field { background: var(--void-2); }
+
+.auth-sms-row {
+  display: flex;
+  gap: var(--space-2);
+}
+.auth-sms-row .input-field { flex: 1; }
+.auth-sms-btn {
+  white-space: nowrap;
+  padding: 0 var(--space-4);
+  background: var(--void-4);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+}
+.auth-sms-btn:hover { background: var(--void-5); color: var(--text-primary); }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-default);
+}
+
+.auth-social {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.auth-social-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--void-3);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all var(--duration-fast);
+}
+.auth-social-btn:hover { background: var(--void-4); border-color: var(--text-muted); }
+
+.auth-legal {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: var(--space-4) var(--space-6) var(--space-8);
+  line-height: 1.6;
+}
+.auth-legal a { color: var(--text-secondary); text-decoration: underline; }
+
+/* Interest Tags */
+.interest-page { padding: var(--space-6); }
+.interest-page__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin-bottom: var(--space-2);
+}
+.interest-page__subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.interest-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--void-3);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+  cursor: pointer;
+  position: relative;
+}
+.interest-tag:hover { border-color: var(--border-default); color: var(--text-primary); }
+.interest-tag.selected {
+  background: var(--blood);
+  border-color: var(--blood);
+  color: #fff;
+}
+.interest-tag__icon { font-size: 24px; }
+.interest-tag.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 10px;
+  background: rgba(0,0,0,0.3);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 5: CREATOR STUDIO
+   ═══════════════════════════════════════════════ */
+.studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--void-1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+}
+.studio-header__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.studio-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+.studio-stat {
+  background: var(--void-3);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+}
+.studio-stat__label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-1);
+}
+.studio-stat__value {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+.studio-stat__change {
+  font-size: 11px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+.studio-stat__change.up { color: var(--status-live); }
+.studio-stat__change.down { color: var(--status-fail); }
+
+.studio-section {
+  padding: var(--space-4);
+  border-top: 6px solid var(--void-2);
+}
+.studio-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.content-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.content-item__thumb {
+  width: 80px;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-sm);
+  background: var(--void-3);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+.content-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.content-item__info { flex: 1; min-width: 0; }
+.content-item__title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+.content-item__meta { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.content-item__actions { color: var(--text-muted); font-size: 18px; }
+
+/* Revenue */
+.revenue-hero {
+  padding: var(--space-6);
+  text-align: center;
+  background: linear-gradient(180deg, var(--void-2), var(--void-0));
+  border-bottom: 1px solid var(--border-subtle);
+}
+.revenue-hero__label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-1);
+}
+.revenue-hero__amount {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: var(--space-4);
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE 6: PROFILE
+   ═══════════════════════════════════════════════ */
+.profile-banner {
+  height: 120px;
+  background: linear-gradient(135deg, var(--blood-dim), var(--void-3));
+  position: relative;
+}
+.profile-avatar-wrap {
+  position: absolute;
+  bottom: -32px;
+  left: var(--space-4);
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--void-0);
+  background: var(--void-4);
+}
+
+.profile-info {
+  padding: var(--space-10) var(--space-4) var(--space-4);
+}
+.profile-name { font-size: 18px; font-weight: 700; }
+.profile-bio { font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5; }
+
+.profile-stats-row {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-4);
+}
+.profile-stat { text-align: center; }
+.profile-stat__num { font-size: 16px; font-weight: 700; font-family: var(--font-mono); }
+.profile-stat__label { font-size: 11px; color: var(--text-muted); }
+
+.profile-actions {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.profile-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 var(--space-4);
+}
+.profile-tab {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+  transition: color var(--duration-fast);
+}
+.profile-tab.active { color: var(--text-primary); }
+.profile-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--blood);
+  border-radius: 1px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+}
+.profile-grid-item {
+  aspect-ratio: 1;
+  background: var(--void-3);
+  overflow: hidden;
+}
+.profile-grid-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ═══════════════════════════════════════════════
+   PAGE 7: NOTIFICATIONS
+   ═══════════════════════════════════════════════ */
+.notif-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--void-1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.notif-tab {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+  transition: color var(--duration-fast);
+}
+.notif-tab.active { color: var(--text-primary); }
+.notif-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--blood);
+  border-radius: 1px;
+}
+
+.notif-item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--duration-fast);
+}
+.notif-item:hover { background: var(--void-2); }
+.notif-item.unread { background: rgba(196, 30, 58, 0.04); }
+.notif-item__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--void-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.notif-item__content { flex: 1; }
+.notif-item__text { font-size: 13px; line-height: 1.5; }
+.notif-item__time { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-family: var(--font-mono); }
+
+/* ═══════════════════════════════════════════════
+   SKELETON LOADING
+   ═══════════════════════════════════════════════ */
+.skeleton {
+  background: linear-gradient(90deg, var(--void-3) 25%, var(--void-4) 50%, var(--void-3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.skeleton--rect { width: 100%; height: 100%; }
+.skeleton--text { height: 14px; margin-bottom: 8px; }
+.skeleton--text-sm { height: 10px; width: 60%; }
+.skeleton--circle { border-radius: 50%; }
+
+/* ═══════════════════════════════════════════════
+   DESKTOP ADAPTATIONS
+   ═══════════════════════════════════════════════ */
+.desktop .home-header__top { max-width: 1440px; margin: 0 auto; }
+.desktop .home-tabs { max-width: 1440px; margin: 0 auto; }
+
+.desktop .feed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-6);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.desktop .detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.desktop .detail-primary { min-width: 0; }
+.desktop .detail-secondary { position: sticky; top: 56px; height: fit-content; }
+
+.desktop .bottom-nav { display: none; }
+
+.desktop .studio-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+.desktop .studio-sidebar {
+  background: var(--void-1);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-4) 0;
+}
+.studio-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+}
+.studio-sidebar-item:hover { color: var(--text-primary); background: var(--void-3); }
+.studio-sidebar-item.active { color: var(--text-primary); background: var(--void-3); border-left: 2px solid var(--blood); }
+
+.desktop .auth-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 56px);
+}
+.desktop .auth-visual {
+  background: linear-gradient(135deg, var(--blood-dim), var(--void-1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.desktop .auth-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 70%, var(--blood-glow), transparent 60%);
+}
+
+.desktop .search-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.desktop .notif-layout {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════ */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--blood-glow); }
+  50% { box-shadow: 0 0 20px 4px var(--blood-glow); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--void-5); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--void-6); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     PROTOTYPE NAVIGATION
+     ═══════════════════════════════════════════════ -->
+<nav class="proto-nav">
+  <div class="proto-nav__brand">觅奇</div>
+  <div class="proto-nav__divider"></div>
+  <div class="proto-nav__tabs">
+    <button class="proto-tab active" data-page="home">首页 Feed</button>
+    <button class="proto-tab" data-page="search">搜索发现</button>
+    <button class="proto-tab" data-page="detail">视频详情</button>
+    <button class="proto-tab" data-page="auth">注册登录</button>
+    <button class="proto-tab" data-page="profile">个人主页</button>
+    <button class="proto-tab" data-page="studio">创作者看板</button>
+    <button class="proto-tab" data-page="notif">消息中心</button>
+  </div>
+  <div class="proto-nav__device">
+    <button class="device-btn active" data-device="mobile" title="移动端">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+    </button>
+    <button class="device-btn" data-device="desktop" title="PC 端">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     VIEWPORT
+     ═══════════════════════════════════════════════ -->
+<div class="viewport-container">
+<div class="viewport mobile" id="viewport">
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: HOME FEED
+     ═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <header class="home-header">
+    <div class="home-header__top">
+      <div class="home-header__logo">觅奇</div>
+      <div class="home-header__actions">
+        <button aria-label="搜索">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button aria-label="通知" style="position:relative">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--blood);border-radius:50%;border:2px solid var(--void-1)"></span>
+        </button>
+      </div>
+    </div>
+    <div class="home-tabs">
+      <button class="chip active">推荐</button>
+      <button class="chip">关注</button>
+      <button class="chip">都市传说</button>
+      <button class="chip">未解之谜</button>
+      <button class="chip">极限挑战</button>
+      <button class="chip">神秘现象</button>
+      <button class="chip">暗黑历史</button>
+      <button class="chip">深海探秘</button>
+    </div>
+  </header>
+
+  <div class="feed-list" id="feed-list">
+    <!-- Card 1: Video -->
+    <div class="feed-card">
+      <div class="card">
+        <div class="feed-card__thumb thumb">
+          <img src="https://images.unsplash.com/photo-1509248961895-40b14d5a4648?w=640&h=360&fit=crop&auto=format" alt="废弃医院">
+          <span class="badge badge--video">视频</span>
+          <span class="duration-tag">12:34</span>
+        </div>
+        <div class="card__body">
+          <div class="card__title">深夜探险：废弃医院的最后一夜，走廊尽头传来不明的呼吸声</div>
+          <div class="card__meta">
+            <img class="avatar" src="https://i.pravatar.cc/44?img=12" alt="">
+            <span class="card__meta-name">暗夜行者</span>
+            <span>·</span>
+            <span>12.3万次观看</span>
+            <span>·</span>
+            <span>3天前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Novel -->
+    <div class="feed-card">
+      <div class="card">
+        <div class="feed-card__thumb thumb thumb--4x3">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=640&h=480&fit=crop&auto=format" alt="深海">
+          <span class="badge badge--novel">小说</span>
+        </div>
+        <div class="card__body">
+          <div class="card__title">深渊来信：那个从海底打捞上来的密封瓶，里面写着一封未来的遗书</div>
+          <div class="card__meta">
+            <img class="avatar" src="https://i.pravatar.cc/44?img=33" alt="">
+            <span class="card__meta-name">墨渊笔录</span>
+            <span>·</span>
+            <span>8.7万阅读</span>
+            <span>·</span>
+            <span>5天前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Gallery (18+) -->
+    <div class="feed-card">
+      <div class="card" style="border-color: var(--border-accent);">
+        <div class="feed-card__thumb thumb thumb--4x3 thumb--blurred">
+          <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=640&h=480&fit=crop&auto=format" alt="R级">
+          <div class="thumb__18plus">
+            <span class="badge badge--18plus">18+</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__title">⚠️ 限制级内容：真实记录 — 禁区影像档案（点击确认年龄后查看）</div>
+          <div class="card__meta">
+            <img class="avatar" src="https://i.pravatar.cc/44?img=55" alt="">
+            <span class="card__meta-name">禁区探索者</span>
+            <span>·</span>
+            <span>24.1万次观看</span>
+            <span>·</span>
+            <span>1天前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Video -->
+    <div class="feed-card">
+      <div class="card">
+        <div class="feed-card__thumb thumb">
+          <img src="https://images.unsplash.com/photo-1530569673472-307dc017a82d?w=640&h=360&fit=crop&auto=format" alt="深海">
+          <span class="badge badge--video">视频</span>
+          <span class="duration-tag">28:15</span>
+        </div>
+        <div class="card__body">
+          <div class="card__title">深海怪兽：渔民从未公开的影像，海洋生物学家无法辨识的物种</div>
+          <div class="card__meta">
+            <img class="avatar" src="https://i.pravatar.cc/44?img=22" alt="">
+            <span class="card__meta-name">深渊守望者</span>
+            <span>·</span>
+            <span>56.8万次观看</span>
+            <span>·</span>
+            <span>1周前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: Gallery -->
+    <div class="feed-card">
+      <div class="card">
+        <div class="feed-card__thumb thumb thumb--4x3">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=640&h=480&fit=crop&auto=format" alt="海洋">
+          <span class="badge badge--gallery">图集</span>
+          <span class="duration-tag">18 张</span>
+        </div>
+        <div class="card__body">
+          <div class="card__title">消失的灯塔：那座被海水吞没的建筑，至今仍有灯光闪烁</div>
+          <div class="card__meta">
+            <img class="avatar" src="https://i.pravatar.cc/44?img=44" alt="">
+            <span class="card__meta-name">迷雾摄影师</span>
+            <span>·</span>
+            <span>4.2万次浏览</span>
+            <span>·</span>
+            <span>2天前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: Video -->
+    <div class="feed-card">
+      <div class="card">
+        <div class="feed-card__thumb thumb">
+          <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=640&h=360&fit=crop&auto=format" alt="森林">
+          <span class="badge badge--video">视频</span>
+          <span class="duration-tag">45:02</span>
+        </div>
+        <div class="card__body">
+          <div class="card__title">禁区实录：那片地图上消失的森林，进入者从未完整返回</div>
+          <div class="card__meta">
+            <img class="avatar" src="https://i.pravatar.cc/44?img=66" alt="">
+            <span class="card__meta-name">禁区探索者</span>
+            <span>·</span>
+            <span>31.5万次观看</span>
+            <span>·</span>
+            <span>4天前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop: Feed Grid (hidden on mobile) -->
+  <div class="feed-grid" id="feed-grid" style="display:none"></div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav__item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+      <span>首页</span>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>发现</span>
+    </div>
+    <div class="bottom-nav__item">
+      <button class="bottom-nav__create">+</button>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span>消息</span>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>我的</span>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: SEARCH & DISCOVER
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-search">
+  <header class="search-header">
+    <div class="search-box">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="搜索猎奇内容、创作者、标签...">
+      <button style="color:var(--text-muted);font-size:12px">取消</button>
+    </div>
+  </header>
+
+  <div id="search-discover">
+    <!-- AI Search Card -->
+    <div class="ai-search-card">
+      <div class="ai-search-card__label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        AI 智能检索
+      </div>
+      <div class="ai-search-card__title">描述你想看的内容</div>
+      <div class="ai-search-card__hint">让 AI 帮你在猎奇世界中精准定位</div>
+    </div>
+
+    <!-- Hot Tags -->
+    <div class="hot-tags">
+      <div class="hot-tags__title">热门标签</div>
+      <div class="hot-tags__cloud">
+        <button class="chip" style="font-size:15px;padding:6px 14px">都市传说</button>
+        <button class="chip" style="font-size:18px;padding:8px 16px;font-weight:600">深海生物</button>
+        <button class="chip" style="font-size:12px">未解之谜</button>
+        <button class="chip" style="font-size:16px;padding:7px 15px">废弃建筑</button>
+        <button class="chip" style="font-size:11px">暗网揭秘</button>
+        <button class="chip" style="font-size:14px;padding:6px 14px">极限生存</button>
+        <button class="chip" style="font-size:10px">UFO</button>
+        <button class="chip" style="font-size:13px">古墓探险</button>
+        <button class="chip" style="font-size:15px;padding:6px 14px">诡异视频</button>
+        <button class="chip" style="font-size:11px">神秘失踪</button>
+        <button class="chip" style="font-size:13px">超自然</button>
+        <button class="chip" style="font-size:10px">密码学</button>
+      </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div style="padding:var(--space-4)">
+      <div class="hot-tags__title">分类浏览</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)">
+        <div style="text-align:center;padding:var(--space-4);background:var(--void-3);border-radius:var(--radius-md);border:1px solid var(--border-subtle)">
+          <div style="font-size:28px;margin-bottom:4px">🎬</div>
+          <div style="font-size:13px;font-weight:500">视频</div>
+          <div style="font-size:11px;color:var(--text-muted)">23.4万</div>
+        </div>
+        <div style="text-align:center;padding:var(--space-4);background:var(--void-3);border-radius:var(--radius-md);border:1px solid var(--border-subtle)">
+          <div style="font-size:28px;margin-bottom:4px">📖</div>
+          <div style="font-size:13px;font-weight:500">小说</div>
+          <div style="font-size:11px;color:var(--text-muted)">8.7万</div>
+        </div>
+        <div style="text-align:center;padding:var(--space-4);background:var(--void-3);border-radius:var(--radius-md);border:1px solid var(--border-subtle)">
+          <div style="font-size:28px;margin-bottom:4px">🖼️</div>
+          <div style="font-size:13px;font-weight:500">图集</div>
+          <div style="font-size:11px;color:var(--text-muted)">5.1万</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending -->
+    <div class="trending-list">
+      <div class="hot-tags__title" style="padding:0 0 var(--space-3) 0">今日热榜</div>
+      <div class="trending-item">
+        <span class="trending-rank top">1</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">马里亚纳海沟发现不明生物体，科学家集体沉默</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">128.3万热度</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-rank top">2</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">切尔诺贝利新禁区：无人机拍到不可能存在的建筑</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">96.7万热度</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-rank mid">3</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">消失的航班：MH370最新卫星图像分析</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">74.2万热度</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-rank" style="color:var(--text-muted)">4</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500">深海10000米：人类从未到达的地方</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">52.1万热度</div>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-rank" style="color:var(--text-muted)">5</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500">亚马逊雨林深处发现的未知部落语言</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">41.8万热度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Chat View (toggled) -->
+  <div id="search-ai-chat" class="ai-chat" style="display:none">
+    <div class="ai-chat__messages">
+      <div class="ai-msg ai-msg--bot">你好，我是觅奇 AI 助手 🔮<br>描述你想看的猎奇内容，我来帮你精准定位。</div>
+      <div class="ai-msg ai-msg--user">找一些关于深海生物的猎奇视频</div>
+      <div class="ai-msg ai-msg--bot">
+        <span id="ai-typing-text">正在理解您的需求…</span><span class="typing-cursor"></span>
+      </div>
+      <div class="ai-msg ai-msg--bot" style="display:none" id="ai-result-msg">
+        为您找到关于<strong>深海生物</strong>的相关内容，共 <strong>47</strong> 条<br><br>
+        <span style="font-size:11px;color:var(--gold);font-family:var(--font-mono)">高度匹配</span>
+      </div>
+    </div>
+    <div class="ai-chat__input">
+      <div class="search-box" style="flex:1;border-radius:var(--radius-md)">
+        <input type="text" placeholder="继续追问，如「只看视频」「找更恐怖的」…">
+      </div>
+      <button class="btn btn--primary btn--sm">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+      <span>首页</span>
+    </div>
+    <div class="bottom-nav__item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>发现</span>
+    </div>
+    <div class="bottom-nav__item">
+      <button class="bottom-nav__create">+</button>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span>消息</span>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>我的</span>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: VIDEO DETAIL
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-detail">
+  <div class="detail-player">
+    <img src="https://images.unsplash.com/photo-1509248961895-40b14d5a4648?w=800&h=450&fit=crop&auto=format" style="width:100%;height:100%;object-fit:cover;position:absolute;filter:brightness(0.4)">
+    <div class="detail-player__play">
+      <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </div>
+  </div>
+
+  <div class="detail-info">
+    <div class="detail-info__title">深夜探险：废弃医院的最后一夜，走廊尽头传来不明的呼吸声</div>
+    <div style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:var(--space-3)">12.3万次观看 · 2026年5月18日</div>
+
+    <div class="detail-actions">
+      <button class="detail-action liked">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>2.3万</span>
+      </button>
+      <button class="detail-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 14h2a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m4 4l4-4H9l4 4z"/></svg>
+        <span>分享</span>
+      </button>
+      <button class="detail-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+        <span>收藏</span>
+      </button>
+      <button class="detail-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+        <span>下载</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="detail-creator">
+    <img class="avatar" src="https://i.pravatar.cc/48?img=12" alt="" style="width:40px;height:40px">
+    <div class="detail-creator__info">
+      <div class="detail-creator__name">暗夜行者</div>
+      <div class="detail-creator__fans">18.5万 订阅者</div>
+    </div>
+    <button class="btn btn--primary btn--sm">订阅</button>
+  </div>
+
+  <div class="detail-tags">
+    <button class="chip chip--gold active">都市传说</button>
+    <button class="chip">废弃建筑</button>
+    <button class="chip">探险实拍</button>
+    <button class="chip">深夜</button>
+  </div>
+
+  <div class="detail-comments">
+    <div class="detail-comments__header">评论 2,847</div>
+    <div class="comment-item">
+      <div class="comment-item__avatar"></div>
+      <div>
+        <div class="comment-item__name">深海迷航</div>
+        <div class="comment-item__text">这期真的太吓人了…那个呼吸声我戴耳机听得清清楚楚，鸡皮疙瘩都起来了 😱</div>
+        <div class="comment-item__actions">
+          <span>👍 328</span>
+          <span>回复</span>
+          <span>3天前</span>
+        </div>
+      </div>
+    </div>
+    <div class="comment-item">
+      <div class="comment-item__avatar"></div>
+      <div>
+        <div class="comment-item__name">午夜档案室</div>
+        <div class="comment-item__text">有没有人注意到 12:47 的时候走廊尽头有个影子一闪而过？我反复看了好几遍</div>
+        <div class="comment-item__actions">
+          <span>👍 1,204</span>
+          <span>回复</span>
+          <span>2天前</span>
+        </div>
+      </div>
+    </div>
+    <div class="comment-item">
+      <div class="comment-item__avatar"></div>
+      <div>
+        <div class="comment-item__name">禁区旁观者</div>
+        <div class="comment-item__text">坐标和这家医院对上了，就在我老家附近…小时候就听说过那个地方不干净</div>
+        <div class="comment-item__actions">
+          <span>👍 567</span>
+          <span>回复</span>
+          <span>1天前</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-related">
+    <div class="detail-related__title">相关推荐</div>
+    <div class="related-card">
+      <div class="related-card__thumb">
+        <img src="https://images.unsplash.com/photo-1530569673472-307dc017a82d?w=320&h=180&fit=crop" alt="">
+        <span class="duration-tag">28:15</span>
+      </div>
+      <div class="related-card__info">
+        <div class="related-card__title">深海怪兽：渔民从未公开的影像</div>
+        <div class="related-card__meta">深渊守望者 · 56.8万</div>
+      </div>
+    </div>
+    <div class="related-card">
+      <div class="related-card__thumb">
+        <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=320&h=180&fit=crop" alt="">
+        <span class="duration-tag">45:02</span>
+      </div>
+      <div class="related-card__info">
+        <div class="related-card__title">禁区实录：地图上消失的森林</div>
+        <div class="related-card__meta">禁区探索者 · 31.5万</div>
+      </div>
+    </div>
+    <div class="related-card">
+      <div class="related-card__thumb">
+        <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=320&h=180&fit=crop" alt="">
+        <span class="duration-tag">19:48</span>
+      </div>
+      <div class="related-card__info">
+        <div class="related-card__title">废弃学校里的诡异广播声</div>
+        <div class="related-card__meta">暗夜行者 · 22.1万</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PiP Player (demo) -->
+  <div class="detail-player__pip" id="pip-player">
+    <img src="https://images.unsplash.com/photo-1509248961895-40b14d5a4648?w=360&h=200&fit=crop" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.6)">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(196,30,58,0.8);display:flex;align-items:center;justify-content:center">
+        <svg width="12" height="12" fill="white" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav__item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+      <span>首页</span>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>发现</span>
+    </div>
+    <div class="bottom-nav__item">
+      <button class="bottom-nav__create">+</button>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span>消息</span>
+    </div>
+    <div class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>我的</span>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: AUTH (LOGIN / REGISTER)
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-auth">
+  <div class="auth-container">
+    <div class="auth-visual" style="display:none" id="auth-visual">
+      <div style="position:relative;text-align:center;padding:var(--space-8)">
+        <div style="font-family:var(--font-display);font-size:64px;color:var(--blood);margin-bottom:var(--space-4)">觅奇</div>
+        <div style="font-size:14px;color:var(--text-secondary);letter-spacing:0.1em;font-family:var(--font-mono)">EXPLORE THE UNKNOWN</div>
+      </div>
+    </div>
+    <div class="auth-page" id="auth-form-page">
+      <div class="auth-header">
+        <div class="auth-header__logo">觅奇</div>
+        <div class="auth-header__tagline">Explore The Unknown</div>
+      </div>
+
+      <div class="auth-form">
+        <!-- Phone Login -->
+        <div class="auth-field">
+          <label>手机号</label>
+          <input type="tel" class="input-field" placeholder="请输入手机号" style="font-family:var(--font-mono)">
+        </div>
+        <div class="auth-field">
+          <label>验证码</label>
+          <div class="auth-sms-row">
+            <input type="text" class="input-field" placeholder="6 位验证码" maxlength="6" style="font-family:var(--font-mono);letter-spacing:0.3em">
+            <button class="auth-sms-btn">发送验证码</button>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg btn--full" style="margin-top:var(--space-4)">登录 / 注册</button>
+
+        <div class="auth-divider">其他登录方式</div>
+
+        <div class="auth-social">
+          <button class="auth-social-btn" title="微信登录">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#07C160"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.42 6.42 0 01-.246-1.79c0-3.558 3.39-6.451 7.585-6.451.234 0 .463.014.69.032C16.498 4.708 12.948 2.188 8.691 2.188zm-2.6 4.17c.58 0 1.049.47 1.049 1.049 0 .58-.47 1.049-1.049 1.049-.58 0-1.049-.47-1.049-1.049 0-.58.47-1.049 1.049-1.049zm5.2 0c.58 0 1.049.47 1.049 1.049 0 .58-.47 1.049-1.049 1.049-.58 0-1.049-.47-1.049-1.049 0-.58.47-1.049 1.049-1.049z"/><path d="M23.997 14.68c0-3.335-3.26-6.042-7.278-6.042-4.018 0-7.278 2.707-7.278 6.042 0 3.335 3.26 6.042 7.278 6.042.78 0 1.54-.108 2.265-.3a.7.7 0 01.577.08l1.525.89a.262.262 0 00.134.044.237.237 0 00.233-.237c0-.058-.023-.115-.039-.171l-.312-1.186a.474.474 0 01.171-.534c1.464-1.08 2.424-2.652 2.424-4.628zm-9.678-1.028c-.466 0-.844-.378-.844-.844 0-.466.378-.844.844-.844.466 0 .844.378.844.844 0 .466-.378.844-.844.844zm4.8 0c-.466 0-.844-.378-.844-.844 0-.466.378-.844.844-.844.466 0 .844.378.844.844 0 .466-.378.844-.844.844z"/></svg>
+          </button>
+          <button class="auth-social-btn" title="Google 登录">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          </button>
+          <button class="auth-social-btn" title="Apple 登录">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-legal">
+        登录即表示同意 <a href="#">《用户协议》</a> 和 <a href="#">《隐私政策》</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interest Tags Step (hidden by default) -->
+  <div class="interest-page" id="interest-page" style="display:none">
+    <div class="interest-page__title">选择你的兴趣</div>
+    <div class="interest-page__subtitle">至少选择 3 个，帮助我们为你推荐最对味的内容</div>
+    <div class="interest-grid">
+      <div class="interest-tag selected"><span class="interest-tag__icon">👻</span>都市传说</div>
+      <div class="interest-tag selected"><span class="interest-tag__icon">🌊</span>深海探秘</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🏗️</span>废弃建筑</div>
+      <div class="interest-tag selected"><span class="interest-tag__icon">❓</span>未解之谜</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🏔️</span>极限挑战</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🔮</span>神秘现象</div>
+      <div class="interest-tag"><span class="interest-tag__icon">📖</span>暗黑历史</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🛸</span>UFO 目击</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🔬</span>科学怪谭</div>
+      <div class="interest-tag"><span class="interest-tag__icon">💀</span>古墓探险</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🎭</span>诡异艺术</div>
+      <div class="interest-tag"><span class="interest-tag__icon">📡</span>暗网揭秘</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🧬</span>基因变异</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🌋</span>极端自然</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🎬</span>诡异影像</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🗺️</span>禁区地图</div>
+      <div class="interest-tag"><span class="interest-tag__icon">🧿</span>超自然</div>
+      <div class="interest-tag"><span class="interest-tag__icon">⚗️</span>炼金术</div>
+    </div>
+    <button class="btn btn--primary btn--lg btn--full" style="margin-bottom:var(--space-3)">进入觅奇</button>
+    <button class="btn btn--ghost btn--full" style="font-size:12px;color:var(--text-muted)">跳过</button>
+    <div style="text-align:center;margin-top:var(--space-2);font-size:11px;color:var(--text-muted)">跳过后推荐内容可能不够精准，可在设置中补充</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: PROFILE
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="profile-banner">
+    <div class="profile-avatar-wrap">
+      <img class="profile-avatar" src="https://i.pravatar.cc/128?img=12" alt="">
+    </div>
+  </div>
+  <div class="profile-info">
+    <div class="profile-name">暗夜行者</div>
+    <div class="profile-bio">探索世界暗面的独行客 | 废弃建筑探险者 | 深夜实拍博主<br>合作联系：darkwalker@mystic.com</div>
+  </div>
+  <div class="profile-stats-row">
+    <div class="profile-stat"><div class="profile-stat__num">128</div><div class="profile-stat__label">作品</div></div>
+    <div class="profile-stat"><div class="profile-stat__num">18.5万</div><div class="profile-stat__label">粉丝</div></div>
+    <div class="profile-stat"><div class="profile-stat__num">326</div><div class="profile-stat__label">关注</div></div>
+  </div>
+  <div class="profile-actions">
+    <button class="btn btn--primary" style="flex:1">订阅</button>
+    <button class="btn btn--ghost" style="flex:1">私信</button>
+  </div>
+  <div class="profile-tabs">
+    <div class="profile-tab active">作品</div>
+    <div class="profile-tab">喜欢</div>
+    <div class="profile-tab">收藏</div>
+  </div>
+  <div class="profile-grid">
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1509248961895-40b14d5a4648?w=200&h=200&fit=crop" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1530569673472-307dc017a82d?w=200&h=200&fit=crop" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=200&h=200&fit=crop" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=200&h=200&fit=crop" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=200&h=200&fit=crop" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1509248961895-40b14d5a4648?w=200&h=200&fit=crop&sat=-100" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1530569673472-307dc017a82d?w=200&h=200&fit=crop&sat=-100" alt=""></div>
+    <div class="profile-grid-item"><img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=200&h=200&fit=crop&sat=-100" alt=""></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CREATOR STUDIO
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-studio">
+  <header class="studio-header">
+    <div class="studio-header__title">创作者中心</div>
+    <button class="btn btn--primary btn--sm">+ 发布内容</button>
+  </header>
+
+  <!-- Stats Overview -->
+  <div class="studio-stats">
+    <div class="studio-stat">
+      <div class="studio-stat__label">总播放量</div>
+      <div class="studio-stat__value">1.28M</div>
+      <div class="studio-stat__change up">↑ 12.3%</div>
+    </div>
+    <div class="studio-stat">
+      <div class="studio-stat__label">总粉丝</div>
+      <div class="studio-stat__value">18.5K</div>
+      <div class="studio-stat__change up">↑ 856</div>
+    </div>
+    <div class="studio-stat">
+      <div class="studio-stat__label">本月预估收益</div>
+      <div class="studio-stat__value" style="color:var(--gold)">¥2,847</div>
+      <div class="studio-stat__change up">↑ 23.1%</div>
+    </div>
+    <div class="studio-stat">
+      <div class="studio-stat__label">本月播放</div>
+      <div class="studio-stat__value">342K</div>
+      <div class="studio-stat__change down">↓ 5.2%</div>
+    </div>
+  </div>
+
+  <!-- Revenue Card -->
+  <div class="revenue-hero" style="border-top:6px solid var(--void-2)">
+    <div class="revenue-hero__label">可提现余额</div>
+    <div class="revenue-hero__amount">¥ 12,680.50</div>
+    <button class="btn btn--gold btn--sm">立即提现</button>
+  </div>
+
+  <!-- Content List -->
+  <div class="studio-section">
+    <div class="studio-section__title">
+      内容管理
+      <div style="display:flex;gap:var(--space-1)">
+        <button class="chip active" style="font-size:11px;padding:3px 10px">全部</button>
+        <button class="chip" style="font-size:11px;padding:3px 10px">视频</button>
+        <button class="chip" style="font-size:11px;padding:3px 10px">图集</button>
+        <button class="chip" style="font-size:11px;padding:3px 10px">小说</button>
+      </div>
+    </div>
+
+    <div class="content-item">
+      <div class="content-item__thumb">
+        <img src="https://images.unsplash.com/photo-1509248961895-40b14d5a4648?w=160&h=90&fit=crop" alt="">
+        <span class="badge badge--live" style="position:absolute;top:4px;left:4px;font-size:9px;padding:1px 4px">已发布</span>
+      </div>
+      <div class="content-item__info">
+        <div class="content-item__title">深夜探险：废弃医院的最后一夜</div>
+        <div class="content-item__meta">12.3万播放 · 3天前</div>
+      </div>
+      <div class="content-item__actions">···</div>
+    </div>
+
+    <div class="content-item">
+      <div class="content-item__thumb">
+        <img src="https://images.unsplash.com/photo-1530569673472-307dc017a82d?w=160&h=90&fit=crop" alt="">
+        <span class="badge badge--live" style="position:absolute;top:4px;left:4px;font-size:9px;padding:1px 4px">已发布</span>
+      </div>
+      <div class="content-item__info">
+        <div class="content-item__title">深海怪兽：渔民从未公开的影像</div>
+        <div class="content-item__meta">56.8万播放 · 1周前</div>
+      </div>
+      <div class="content-item__actions">···</div>
+    </div>
+
+    <div class="content-item">
+      <div class="content-item__thumb">
+        <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=160&h=90&fit=crop" alt="">
+        <span class="badge badge--pending" style="position:absolute;top:4px;left:4px;font-size:9px;padding:1px 4px">审核中</span>
+      </div>
+      <div class="content-item__info">
+        <div class="content-item__title">禁区实录：地图上消失的森林</div>
+        <div class="content-item__meta">审核中 · 预计2小时内</div>
+      </div>
+      <div class="content-item__actions">···</div>
+    </div>
+
+    <div class="content-item">
+      <div class="content-item__thumb" style="position:relative">
+        <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=160&h=90&fit=crop" alt="" style="opacity:0.5">
+        <span class="badge badge--fail" style="position:absolute;top:4px;left:4px;font-size:9px;padding:1px 4px">未通过</span>
+      </div>
+      <div class="content-item__info">
+        <div class="content-item__title" style="color:var(--text-secondary)">废弃学校里的诡异广播声</div>
+        <div class="content-item__meta" style="color:var(--status-fail)">拒绝原因：画面模糊 · <span style="color:var(--gold);cursor:pointer">申诉</span></div>
+      </div>
+      <div class="content-item__actions">···</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: NOTIFICATIONS
+     ═══════════════════════════════════════════════ -->
+<div class="page" id="page-notif">
+  <div class="notif-tabs">
+    <div class="notif-tab active">通知</div>
+    <div class="notif-tab">互动</div>
+    <div class="notif-tab">系统</div>
+  </div>
+
+  <div>
+    <div class="notif-item unread">
+      <div class="notif-item__icon" style="background:rgba(196,30,58,0.15);color:var(--blood)">🔔</div>
+      <div class="notif-item__content">
+        <div class="notif-item__text"><strong>暗夜行者</strong> 发布了新内容：「禁区实录：地图上消失的森林」</div>
+        <div class="notif-item__time">10 分钟前</div>
+      </div>
+    </div>
+    <div class="notif-item unread">
+      <div class="notif-item__icon" style="background:rgba(16,185,129,0.15);color:var(--status-live)">✓</div>
+      <div class="notif-item__content">
+        <div class="notif-item__text">你的内容「深海怪兽」审核已通过，现已发布</div>
+        <div class="notif-item__time">1 小时前</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-item__icon" style="background:rgba(212,160,23,0.15);color:var(--gold)">💰</div>
+      <div class="notif-item__content">
+        <div class="notif-item__text">收益到账：¥238.50 已到账至支付宝</div>
+        <div class="notif-item__time">3 小时前</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-item__icon" style="background:var(--void-4)">👤</div>
+      <div class="notif-item__content">
+        <div class="notif-item__text"><strong>深海迷航</strong> 订阅了你</div>
+        <div class="notif-item__time">5 小时前</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-item__icon" style="background:var(--void-4)">💬</div>
+      <div class="notif-item__content">
+        <div class="notif-item__text"><strong>午夜档案室</strong> 评论了你的内容：「有没有人注意到 12:47 的时候…」</div>
+        <div class="notif-item__time">昨天</div>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-item__icon" style="background:var(--void-4)">📢</div>
+      <div class="notif-item__content">
+        <div class="notif-item__text">平台公告：觅奇 v2.0 功能更新，新增 AI 智能检索</div>
+        <div class="notif-item__time">2 天前</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /viewport -->
+</div><!-- /viewport-container -->
+
+<!-- ═══════════════════════════════════════════════
+     18+ AGE CONFIRMATION MODAL
+     ═══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="age-modal" style="display:none">
+  <div class="age-modal">
+    <div class="age-modal__icon">🔐</div>
+    <div class="age-modal__title">年龄确认</div>
+    <div class="age-modal__text">此内容被标记为 18+ 限制级内容<br>请确认您已年满 18 周岁</div>
+    <div class="age-modal__actions">
+      <button class="btn btn--ghost" style="flex:1" onclick="document.getElementById('age-modal').style.display='none'">返回</button>
+      <button class="btn btn--primary" style="flex:1" onclick="document.getElementById('age-modal').style.display='none'">我已满 18 岁</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+const tabs = document.querySelectorAll('.proto-tab');
+const pages = document.querySelectorAll('.page');
+const viewport = document.getElementById('viewport');
+const deviceBtns = document.querySelectorAll('.device-btn');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.page;
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    pages.forEach(p => {
+      p.classList.remove('active');
+      if (p.id === `page-${target}`) p.classList.add('active');
+    });
+    viewport.scrollTop = 0;
+  });
+});
+
+// Device toggle
+deviceBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const device = btn.dataset.device;
+    deviceBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    viewport.classList.remove('mobile', 'desktop');
+    viewport.classList.add(device);
+
+    // Toggle desktop-specific class on body for CSS selectors
+    const isDesktop = device === 'desktop';
+    document.body.classList.toggle('desktop', isDesktop);
+
+    // Auth visual panel
+    document.getElementById('auth-visual').style.display = isDesktop ? 'flex' : 'none';
+
+    // Feed layout switch
+    const feedList = document.getElementById('feed-list');
+    const feedGrid = document.getElementById('feed-grid');
+    if (isDesktop) {
+      feedList.style.display = 'none';
+      feedGrid.style.display = 'grid';
+      // Populate grid from feed cards
+      if (!feedGrid.children.length) {
+        document.querySelectorAll('.feed-card .card').forEach(card => {
+          const clone = card.cloneNode(true);
+          feedGrid.appendChild(clone);
+        });
+      }
+    } else {
+      feedList.style.display = 'block';
+      feedGrid.style.display = 'none';
+    }
+
+    // Bottom nav visibility
+    document.querySelectorAll('.bottom-nav').forEach(nav => {
+      nav.style.display = isDesktop ? 'none' : 'flex';
+    });
+  });
+});
+
+// ═══════════════════════════════════════════════
+// CHIP TABS (Home)
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.home-tabs .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.home-tabs .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════
+// 18+ MODAL
+// ═══════════════════════════════════════════════
+document.querySelector('.thumb--blurred').closest('.feed-card').addEventListener('click', () => {
+  document.getElementById('age-modal').style.display = 'flex';
+});
+
+// ═══════════════════════════════════════════════
+// AI CHAT TOGGLE
+// ═══════════════════════════════════════════════
+document.querySelector('.ai-search-card').addEventListener('click', () => {
+  document.getElementById('search-discover').style.display = 'none';
+  document.getElementById('search-ai-chat').style.display = 'flex';
+
+  // Simulate AI typing
+  setTimeout(() => {
+    document.getElementById('ai-typing-text').textContent = '为您找到关于深海生物的相关内容，共 47 条';
+    document.querySelector('.typing-cursor').style.display = 'none';
+    document.getElementById('ai-result-msg').style.display = 'block';
+  }, 2500);
+});
+
+// ═══════════════════════════════════════════════
+// INTEREST TAGS
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.interest-tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    tag.classList.toggle('selected');
+  });
+});
+
+// Show interest page demo
+document.querySelector('.auth-form .btn--primary').addEventListener('click', () => {
+  document.getElementById('auth-form-page').style.display = 'none';
+  document.getElementById('interest-page').style.display = 'block';
+});
+
+// ═══════════════════════════════════════════════
+// NOTIF TABS
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.notif-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.notif-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════
+// PROFILE TABS
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.profile-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════
+// LIKE ANIMATION
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.detail-action').forEach(action => {
+  action.addEventListener('click', function() {
+    this.classList.toggle('liked');
+    showToast(this.classList.contains('liked') ? '已点赞' : '已取消点赞');
+  });
+});
+
+// ═══════════════════════════════════════════════
+// SUBSCRIBE
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.btn--primary').forEach(btn => {
+  if (btn.textContent.trim() === '订阅') {
+    btn.addEventListener('click', function() {
+      if (this.textContent === '订阅') {
+        this.textContent = '已订阅';
+        this.classList.remove('btn--primary');
+        this.classList.add('btn--ghost');
+        showToast('已订阅，新内容会第一时间通知您');
+      } else {
+        this.textContent = '订阅';
+        this.classList.add('btn--primary');
+        this.classList.remove('btn--ghost');
+        showToast('已取消订阅');
+      }
+    });
+  }
+});
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ═══════════════════════════════════════════════
+// PiP SCROLL DEMO
+// ═══════════════════════════════════════════════
+const detailPage = document.getElementById('page-detail');
+const pipPlayer = document.getElementById('pip-player');
+
+if (detailPage && pipPlayer) {
+  viewport.addEventListener('scroll', () => {
+    if (!detailPage.classList.contains('active')) return;
+    const scrollTop = viewport.scrollTop;
+    pipPlayer.style.display = scrollTop > 400 ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
