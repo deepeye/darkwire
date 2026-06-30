@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { FogParticles } from "@/components/effects/fog-particles";
 import { Spotlight } from "@/components/effects/spotlight";
@@ -12,9 +13,11 @@ import Link from "next/link";
 import { ROUTES } from "@/constants";
 
 export function HeroSection() {
+  const searchParams = useSearchParams();
+  const categoryId = searchParams.get("category") ?? undefined;
   const featuredQuery = useQuery({
-    queryKey: contentKeys.feedList(1, 1),
-    queryFn: () => fetchFeed(1).then((res) => res.data[0]),
+    queryKey: contentKeys.feedList(1, 1, categoryId),
+    queryFn: () => fetchFeed(1, 1, categoryId).then((res) => res.data[0]),
   });
 
   return (

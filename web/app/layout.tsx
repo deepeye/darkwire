@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     template: "%s | 觅奇",
   },
   description: "猎奇内容聚合平台 — 探索未知，发现神秘",
+  icons: { icon: "/favicon.svg" },
 };
 
 const RootLayout = ({

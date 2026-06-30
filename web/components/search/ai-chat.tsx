@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { contentKeys } from "@/lib/api/query-keys";
 import { AiMessage } from "./ai-message";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,6 +8,7 @@ import { Send } from "lucide-react";
 
 interface AiChatProps {
   onBack: () => void;
+  onSearch: (query: string) => void;
 }
 
 interface ChatMsg {
@@ -19,12 +18,11 @@ interface ChatMsg {
 
 const INITIAL_BOT_MSG = "你好，我是觅奇 AI 助手。告诉我你想看什么，我会在猎奇世界中为你精准定位。";
 
-export function AiChat({ onBack }: AiChatProps) {
+export function AiChat({ onBack, onSearch }: AiChatProps) {
   const [messages, setMessages] = useState<ChatMsg[]>([{ role: "bot", text: INITIAL_BOT_MSG }]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const queryClient = useQueryClient();
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
@@ -43,10 +41,10 @@ export function AiChat({ onBack }: AiChatProps) {
         ...prev,
         {
           role: "bot",
-          text: `为您找到关于「${userMsg}」的相关内容，共 47 条\n\n查看搜索结果 ↓`,
+          text: `为您找到关于「${userMsg}」的相关内容\n\n查看搜索结果 ↓`,
         },
       ]);
-      queryClient.invalidateQueries({ queryKey: contentKeys.search(userMsg, 1) });
+      onSearch(userMsg);
     }, 2000);
   };
 

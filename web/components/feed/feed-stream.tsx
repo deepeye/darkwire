@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { contentKeys } from "@/lib/api/query-keys";
 import { fetchFeed } from "@/lib/api/content";
@@ -16,9 +17,11 @@ function isFeaturedPosition(index: number): boolean {
 }
 
 export function FeedStream() {
+  const searchParams = useSearchParams();
+  const categoryId = searchParams.get("category") ?? undefined;
   const feedQuery = useInfiniteQuery({
-    queryKey: contentKeys.feedList(1, 20),
-    queryFn: ({ pageParam }) => fetchFeed(pageParam).then((res) => res),
+    queryKey: contentKeys.feedList(1, 20, categoryId),
+    queryFn: ({ pageParam }) => fetchFeed(pageParam, 20, categoryId).then((res) => res),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       if (lastPage.pagination.page < lastPage.pagination.totalPages) {

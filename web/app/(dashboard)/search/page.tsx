@@ -33,7 +33,7 @@ const AISearchPage = () => {
   if (mode === "chat") {
     return (
       <div className="container px-6 py-8">
-        <AiChat onBack={() => setMode("discover")} />
+        <AiChat onBack={() => setMode("discover")} onSearch={(q) => setSearchQuery(q)} />
         {/* Show search results below chat when available */}
         {resultsQuery.data && resultsQuery.data.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">

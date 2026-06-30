@@ -4,9 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  experimental: {
-    typedRoutes: true,
-  },
+  experimental: {},
   webpack: (config, { isServer }) => {
     if (isServer) {
       config.externals = config.externals || [];

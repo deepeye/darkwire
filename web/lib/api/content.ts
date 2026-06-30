@@ -4,9 +4,11 @@ import type { FeedItem, ContentDetail, Category } from "@/types/content";
 
 const DEFAULT_FEED_PAGE_SIZE = 20;
 
-export function fetchFeed(page: number, pageSize = DEFAULT_FEED_PAGE_SIZE) {
+export function fetchFeed(page: number, pageSize = DEFAULT_FEED_PAGE_SIZE, categoryId?: string) {
+  const searchParams: Record<string, string | number> = { page, pageSize };
+  if (categoryId) searchParams.category = categoryId;
   return apiClient
-    .get("feed", { searchParams: { page, pageSize } })
+    .get("feed", { searchParams })
     .json<PaginatedResponse<FeedItem>>();
 }
 
@@ -34,8 +36,8 @@ export function fetchFeedServer(page: number, pageSize = DEFAULT_FEED_PAGE_SIZE)
 export const contentKeys = {
   all: ["content"] as const,
   feed: ["content", "feed"] as const,
-  feedList: (page: number, pageSize: number) =>
-    ["content", "feed", { page, pageSize }] as const,
+  feedList: (page: number, pageSize: number, categoryId?: string) =>
+    ["content", "feed", { page, pageSize, categoryId }] as const,
   detail: (id: string) => ["content", "detail", id] as const,
   categories: ["content", "categories"] as const,
   search: (query: string, page: number) =>
